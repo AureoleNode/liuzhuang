@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>上海网约车 · 七日市场回放 | 柳庄 001</title>
+<style>
+*{box-sizing:border-box}body{--ink:#163936;--teal:#007969;--orange:#be5026;--muted:#516963;--line:#d8e1dc;background:#f4f5f0;color:var(--ink);margin:0;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1060px;margin:auto;padding:24px 25px 40px}header,.flex,nav,.metrics,.roles{display:flex;align-items:center;justify-content:space-between;gap:12px}header{border-bottom:1px solid #baccc5;padding-bottom:13px;color:var(--teal);font-weight:700;letter-spacing:.06em}h1{font-size:clamp(22px,4vw,32px);margin:0 0 4px}h2{font-size:19px;margin:0}small,.sub{font-size:13px;color:var(--muted)}.title{margin:20px 0 15px}.tag{font-size:12px;border:1px solid #abc8bd;border-radius:20px;padding:3px 11px}button,select{font:inherit;color:inherit;background:#fff;border:1px solid #bfd1ca;cursor:pointer;border-radius:9px;padding:8px 12px}button:hover{background:#e0ede8}button:focus-visible,select:focus-visible{outline:3px solid #e5a02e}#play{color:white;background:var(--ink);border-color:var(--ink);min-width:100px}nav{margin:14px 0 10px;gap:5px}#days{display:flex;gap:4px;flex:1}#days button{flex:1;padding:7px 0;font-size:14px;font-weight:600}#days span{display:block;font-size:12px;font-weight:400}#days [aria-pressed=true]{color:#fff;background:var(--teal);border-color:var(--teal)}section{border:1px solid var(--line);border-radius:16px;background:white;overflow:hidden;margin-bottom:12px}.metrics{align-items:stretch;background:#143e39;color:white;padding:19px 6px;gap:0}.metric{flex:1;padding:0 18px;border-right:1px solid #3a5b57}.metric:last-child{border:0}.metric strong{display:block;font-size:clamp(23px,3vw,32px);line-height:1.4;font-weight:650}.metric span,.metric small{color:#c4ddd3;font-size:13px}.metric:first-child strong{color:#9fefd3}.metric:nth-child(3) strong{color:#ffbb8c}.plot{padding:15px 20px 4px}svg{display:block;width:100%;font-family:inherit}.label{font-size:13px;color:var(--muted)}.line{color:var(--teal)}.bar{color:var(--orange)}.plot .flex{flex-wrap:wrap;gap:4px}.roles{align-items:stretch}.role{flex:1;border-left:3px solid #7ebcaf;padding:0 13px}.role b{color:var(--teal);font-size:13px}.role strong{display:block;font-size:16px;margin:4px 0}.role p{margin:0;color:var(--muted);font-size:14px}.panel{padding:18px 20px}.panel .flex{margin-bottom:14px}.check{padding:11px 16px;background:#e6efe9;border-radius:10px;margin:10px 0;font-size:14px}.check select{font-size:14px;padding:7px 9px}details{font-size:14px;border-top:1px solid #c3d5cf;padding:12px 1px}summary{font-weight:600;cursor:pointer}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap;font-size:13px}td,th{border-bottom:1px solid var(--line);padding:7px 6px}tr.focus{background:#cee8dc}a{color:var(--teal)}footer{font-size:12px;color:var(--muted);margin-top:8px}
+@media(max-width:720px){main{padding:14px 10px}.roles,.title,.check{align-items:stretch;flex-direction:column}.flex{flex-wrap:wrap}nav{flex-wrap:wrap}#days{flex-basis:100%;order:2}#days button{font-size:12px}.metrics{flex-wrap:wrap;padding:6px}.metric{flex:0 0 50%;padding:8px 10px}.metric:nth-child(even){border:0}.plot{padding:12px 5px 5px}.panel{padding:15px}.tag{font-size:10px}header{font-size:12px}.panel .flex{gap:4px}.role{padding-left:10px}.plot .label{font-size:12px}}
+</style></head><body>
+<main>
+<header><span>柳庄　/　LIUZHUANG　　001</span><span class="tag">LLM 模拟 · 非实测</span></header>
+<div class="flex title"><div><h1>上海网约车 · 七日市场回放</h1><div class="sub">2026.12.26 起点　/　3 个角色 · 21 次决策 · 1 条模拟路径</div></div><span id="stamp"></span></div>
+<nav><button id="play">▶ 播放</button><div id="days"></div><span id="counter"></span></nav>
+<section>
+<div id="metrics" class="metrics" aria-live="polite"></div>
+<div class="plot">
+<div class="flex"><b class="line">●　每车日流水（元，含奖励）</b><span class="label">虚线为 1,000 元参考线</span></div>
+<div id="chart"></div>
+</div></section>
+<section class="panel"><div class="flex"><h2 id="date"></h2><span id="pool" class="sub"></span></div><div id="roles" class="roles"></div></section>
+<div class="flex check"><select id="scenario" aria-label="固定决策下的结算对照"><option value="run">原始模拟</option><option value="flat">固定为普通日需求</option><option value="cars">不补充回流车</option><option value="bonus">去掉每单奖励</option></select><div id="diff"></div></div>
+<details><summary>逐日结算表 · 当前情景</summary><div class="scroll"><table><thead><tr><th>日期</th><th>车数</th><th>工时</th><th>请求</th><th>成交</th><th>峰时未接</th><th>平均实付</th><th>每车奖励</th><th>日流水</th><th>小时流水</th></tr></thead><tbody id="rows"></tbody></table></div></details>
+<details><summary>哪些是真实信息？哪些是模拟设定？</summary>
+<p><b>信息截止 2026-12-26 15:26（北京时间）。</b> <a href="https://jtw.sh.gov.cn/xwfb2/20261224/9c90c86e63df419196cb609b75e24fdc.html">上海市交通委</a>披露 12 月 22 日有 11.49 万辆网约车在线，较上周同日少 11.6%。12 月 20–22 日特惠单量约少六成。<a href="https://finance.sina.com.cn/roll/2026-12-26/doc-inkfmpup6599613.shtml">受访司机</a>提到部分账号恢复，另有一人自报 15.5 小时完成 38 单。未取得 26 日全市截面。</p>
+<p><b>规模与需求。</b> 用 100 辆代表起始规模，补充上限约为 100 ÷ 0.884 ≈ 113 辆。每天最多新增 3 辆已核验车辆。普通日假设潜在出行 3,650 人次，集中高峰一小时占 10%。跨年夜改为 4,230 和 12%，元旦为 4,015 和 11%，两个周末日也有调整。价格、奖励、分成、工时及需求均为情景输入。</p>
+<p><b>规则。</b> 平台先决定两档价格、每单奖励及新增车辆。司机选择在线时长和特惠接单率。乘客选择两时段的叫车比例。每车小时容量按个案取 2.45 单，假设峰时全员在线。常规时段优先接正价单，20% 请求为便宜 5 元的特惠单，按剩余容量和司机意愿成交。未接请求在时段结束后退出。高峰未接是这一小时的供需差额，不是 App 排队名次。</p>
+<p><b>账目。</b> 车均日流水为（乘客总实付 × 80% ＋ 成交量 × 每单奖励）÷ 车数。未扣租金和电费。每个司机使用同一组平均值，无法给出千元司机比例。地铁新票价和平台活动计划仅作背景，没有假定全员免佣。</p>
+<p><b>对照。</b> 只替换所选输入，其他角色保持原选择。普通日对照固定潜在人次和峰时占比，回流对照固定 100 辆，奖励对照固定每单 0 元。所有角色的理由均来自原始模拟。<a href="https://github.com/AureoleNode/liuzhuang/tree/main/events/001-shanghai-ride-hailing">研究档案</a></p></details>
+<footer>柳庄 · 上海出租汽车新规与网约车市场再平衡　/　v0.2　　单次情景试跑，不代表现实预测。</footer></main>
+<script>
+const dates=["12/27 周日","12/28 周一","12/29 周二","12/30 周三","12/31 跨年","01/01 元旦","01/02 周六"];
+const actions=[
+{"row":[36,52,2,103,11,50,84,81],"reasons":["常规价持平，峰时提奖并吸纳核验回流车","优先跑高峰，平峰接部分特惠减少空驶","周日常规平稳，高峰涨价且接驾仍慢"]},
+{"row":[36,54,2,106,11.5,50,83,79],"reasons":["周一通勤高峰加价两元，补足核验运力","早晚高峰多跑半小时，平峰仍挑特惠","昨日约一成叫车未成，高峰再涨两元"]},
+{"row":[36,55,2,109,11,50,84,79],"reasons":["峰时仍有29单未成交，增车并小幅提价","增车后缩短平峰半小时，保留早晚高峰","昨日成交改善，抵消高峰涨价影响。"]},
+{"row":[37,55,2,112,11,60,82,80],"reasons":["车均收入回落，常规价上调一元并增车","常规价上调一元，平峰多接些特惠单","常规涨价且未成单增加，高峰接单改善。"]},
+{"row":[39,60,3,113,12.5,40,81,77],"reasons":["跨年需求集中，补齐运力并加奖鼓励出车","午后分段休息，延长夜间高峰出车时间","昨日成交改善，跨年涨价促部分人改乘地铁。"]},
+{"row":[38,58,3,113,11,60,82,73],"reasons":["元旦需求仍偏高，略降票价并维持出车奖励","跨年后晚些出车，平峰多接特惠减少空驶","常规降价，高峰昨日近三成未成单。"]},
+{"row":[37,55,2,113,10.5,60,83,78],"reasons":["需求回归普通周末，票价和奖励恢复节前水平","周末恢复常态，缩短平峰时长缓解疲劳","两时段均降价，高峰未成单比例明显回落。"]}
+];
+function settle(i,row,flat=false){
+const [fare,peak,bonus,cars,hours,accept,basePct,peakPct]=row;
+const pool=flat?3650:[3540,3650,3650,3650,4230,4015,3500][i], slots=flat?10:[10,10,10,10,12,11,10][i];
+const nPeak=Math.round(pool*slots/100*peakPct/100), nBase=Math.round(pool*(1-slots/100)*basePct/100), calls=nPeak+nBase;
+const peakCap=Math.floor(cars*2.45), cap=Math.floor(cars*hours*2.45), backlog=Math.max(0,nPeak-peakCap);
+const nP=Math.min(nPeak,peakCap), nB=Math.min(nBase,cap-peakCap);
+const deals=Math.min(Math.round(nBase*0.2),Math.max(0,nB-(nBase-Math.round(nBase*0.2))));
+const regular=nB-deals, promo=Math.round(deals*accept/100), trips=nP+regular+promo;
+const gross=nP*peak+regular*fare+promo*(fare-5);
+const round=n=>Math.round(n*100)/100;
+return {pool,slots,nPeak,nBase,calls,cap,peakCap,backlog,nP,regular,promo,trips,gross,paid:round(gross/trips),daily:round((gross*.8+trips*bonus)/cars),hourly:round((gross*.8+trips*bonus)/cars/hours),extra:round(trips*bonus/cars),margin:round(gross*.2-trips*bonus),miss:calls-trips}
+}
+const el=id=>document.getElementById(id);
+let i=4, timer=null;
+const original=actions.map((a,j)=>settle(j,a.row));
+const fmt=x=>x.toFixed(2);
+const flag=v=>v>0?'+'+v:v;
+const short=j=>dates[j].split(' ')[0];
+function draw(data){
+  const narrow=window.innerWidth<650, w=narrow?392:940, h=narrow?265:244;
+  const span=(w-12)/7, x=j=>6+(j+.5)*span, bottom=h-29;
+  const min=Math.min(700,...data.map(d=>d.daily))-25;
+  const y=v=>112-90*(v-min)/(1050-min);
+  const ceiling=Math.max(...data.map(d=>d.backlog),120);
+  let s='<svg role="img" aria-label="七天模拟流水和核心高峰未接请求" viewBox="0 0 '+w+' '+h+'">';
+  s+='<rect x="'+(x(i)-span*.47)+'" width="'+span*.94+'" height="'+h+'" rx="8" fill="#eef3ea"/>';
+  s+='<path stroke="#9caeaa" stroke-dasharray="5 5" d="M5 '+y(1000)+' H'+(w-5)+'"/>';
+  s+='<polyline fill="none" stroke="#007969" stroke-width="2.6" points="'+data.map((d,j)=>x(j)+','+y(d.daily)).join(' ')+'"/>';
+  s+='<text x="8" y="141" font-size="13" font-weight="600" fill="#b74e25">高峰一小时未接请求（单）</text>';
+  data.forEach((d,j)=>{
+    const v=x(j),u=y(d.daily),bar=(bottom-164)*d.backlog/ceiling, bw=span*.43;
+    s+='<g text-anchor="middle" font-size="'+(narrow?12:14)+'" fill="#163936">';
+    s+='<circle cx="'+v+'" cy="'+u+'" r="'+(j===i?6:4)+'" fill="#007969" stroke="white" stroke-width="1.4"/>';
+    s+='<text x="'+v+'" y="'+(u+(d.daily>936?21:-11))+'" font-weight="650">'+Math.round(d.daily)+'</text>';
+    s+='<rect x="'+(v-bw/2)+'" y="'+(bottom-bar)+'" width="'+bw+'" height="'+Math.max(1,bar)+'" rx="3" fill="'+(j===i?'#bd5128':'#eba77d')+'"/>';
+    s+='<text x="'+v+'" y="'+(bottom-bar-5)+'" fill="#9e3c1b">'+d.backlog+'</text>';
+    s+='<text x="'+v+'" y="'+(h-8)+'">'+short(j)+'</text></g>';
+  });
+  el('chart').innerHTML=s+'</svg>';
+}
+function render(){
+ const mode=el('scenario').value;
+ const data=actions.map((a,j)=>{
+   const r=a.row.slice();
+   if(mode==='cars')r[3]=100;
+   if(mode==='bonus')r[2]=0;
+   return {...settle(j,r,mode==='flat'),r};
+ });
+ const d=data[i], orig=original[i], [f,p,b,c,t,a,u,v]=d.r;
+ el('stamp').textContent=mode==='run'?'原始模拟 · 已完成 7 天':'固定角色选择 · 对照重算';
+ el('counter').textContent='第 '+(i+1)+' / 7 天';
+ el('days').innerHTML=dates.map((s,j)=>'<button data-day="'+j+'" aria-pressed="'+(i===j)+'">'+short(j)+'<span>'+s.split(' ')[1]+'</span></button>').join('');
+ el('metrics').innerHTML=[['每车流水 / 元',fmt(d.daily),'含奖励 '+fmt(d.extra)+' 元'],['小时流水 / 元',fmt(d.hourly),'在线 '+t+' 小时'],['高峰未接 / 单',d.backlog,'峰时叫车 '+d.nPeak+' 单'],['平均实付 / 元',fmt(d.paid),'全天成交 '+d.trips+' 单']].map(r=>'<div class="metric"><span>'+r[0]+'</span><strong>'+r[1]+'</strong><small>'+r[2]+'</small></div>').join('');
+ draw(data);
+ el('date').textContent=dates[i]+' · 原始决策';
+ el('pool').textContent='本次结算 '+c+' 台车 · 潜在 '+d.pool+' 人次 · 峰时占 '+d.slots+'%';
+ const raw=actions[i].row;
+ el('roles').innerHTML=[['平台','常规 '+f+' / 高峰 '+p+' 元 · 奖 '+raw[2]+' 元'],['司机',t+' 小时 · 接特惠 '+a+'%'],['乘客','常规叫车 '+u+'% · 高峰 '+v+'%']].map((r,j)=>'<div class="role"><b>'+r[0]+'</b><strong>'+r[1]+'</strong><p>'+actions[i].reasons[j]+'</p></div>').join('');
+ el('diff').textContent=mode==='run'?'切换对照，查看同一组决策在不同条件下的结果。':'相对原始模拟　日流水 '+flag(Number((d.daily-orig.daily).toFixed(2)))+' 元　峰时未接 '+flag(d.backlog-orig.backlog)+' 单';
+ el('rows').innerHTML=data.map((z,j)=>'<tr class="'+(i===j?'focus':'')+'">'+[short(j),z.r[3],z.r[4],z.calls,z.trips,z.backlog,fmt(z.paid),fmt(z.extra),fmt(z.daily),fmt(z.hourly)].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
+}
+function stop(){clearInterval(timer);timer=null;el('play').textContent='▶ 重播'}
+el('days').onclick=e=>{const btn=e.target.closest('button');if(btn){stop();i=Number(btn.dataset.day);render()}};
+el('play').onclick=()=>{
+ if(timer){stop();return}
+ i=0;render();el('play').textContent='Ⅱ 暂停';
+ timer=setInterval(()=>{i++;render();if(i===6)stop()},2300);
+};
+el('scenario').onchange=render;
+window.addEventListener('resize',render);
+render();
+</script></body></html>

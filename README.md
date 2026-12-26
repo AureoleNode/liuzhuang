@@ -28,13 +28,13 @@ Start with primary sources and a dated account of what is known. Look for compet
 
 | ID | Event | Domain | Status | Started | Link |
 | --- | --- | --- | --- | --- | --- |
-| 001 | Shanghai Ride-Hailing Reform and Market Rebalancing | Urban transport · Platform economics | Researching | 2026-12 | [Case file](events/001-shanghai-ride-hailing/README.md) |
+| 001 | Shanghai Ride-Hailing Reform and Market Rebalancing | Urban transport · Platform economics | Modeling | 2026-12 | [Case file](events/001-shanghai-ride-hailing/README.md) |
 
 Browse the [event archive](events/README.md) for status definitions and links to past work as it becomes available.
 
 ## Current Research
 
-[The first week in Shanghai](events/001-shanghai-ride-hailing/week-one.md) follows three questions. How long did higher driver takings, expensive rides and long waits persist? Did they ease at the same time? Which drivers returned? The [initial simulation](events/001-shanghai-ride-hailing/simulation/README.md) had no calendar or working hours, so it cannot measure duration.
+[Seven simulated days in Shanghai](events/001-shanghai-ride-hailing/simulation/seven-days.md) follow a platform, a driver group and riders from 27 December to 2 January. Explore how holiday demand, returning cars and bonuses affect a single run. The [first-week evidence](events/001-shanghai-ride-hailing/week-one.md) is recorded separately.
 
 ## Principles
 

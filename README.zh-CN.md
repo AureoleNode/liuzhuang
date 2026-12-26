@@ -28,13 +28,13 @@
 
 | 编号 | 事件 | 领域 | 状态 | 起始月份 | 链接 |
 | --- | --- | --- | --- | --- | --- |
-| 001 | 上海出租汽车新规与网约车市场再平衡 | 城市交通 · 平台经济 | Researching | 2026-12 | [事件档案](events/001-shanghai-ride-hailing/README.md) |
+| 001 | 上海出租汽车新规与网约车市场再平衡 | 城市交通 · 平台经济 | Modeling | 2026-12 | [事件档案](events/001-shanghai-ride-hailing/README.md) |
 
 [事件总览](events/README.md)列出各阶段的含义，后续也可从这里查阅历史研究。
 
 ## 当前研究
 
-[上海新规首周记录](events/001-shanghai-ride-hailing/week-one.md)追踪三个问题。司机流水上升、乘客打车贵和等车久各持续了多久？三者是否同步缓解？哪些司机恢复了接单？[首版模拟](events/001-shanghai-ride-hailing/simulation/README.md)未记录日期和工时，无法衡量持续时间。
+[上海网约车七日模拟](events/001-shanghai-ride-hailing/simulation/seven-days.md)记录了 12 月 27 日至 1 月 2 日平台、司机和乘客的逐日选择。可以切换跨年需求、回流车辆和奖励条件，对照同一次试跑的结果。[首周现实记录](events/001-shanghai-ride-hailing/week-one.md)单独保存。
 
 ## 研究原则
 

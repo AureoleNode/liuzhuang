@@ -7,7 +7,7 @@ How long did higher driver takings, higher fares and longer waits last after the
 | 项目 | 记录 |
 | --- | --- |
 | Event ID | 001 |
-| 状态 | Researching · 追踪新规首周 |
+| 状态 | Modeling · 七日试跑完成 |
 | 研究起点 | 2026-12，指建档月份 |
 | 领域 | 城市交通 · 平台经济 |
 | 信息截止时间 | 2026-12-26 15:26（北京时间，首周资料补录，原实验截止点不变） |
@@ -22,6 +22,7 @@ How long did higher driver takings, higher fares and longer waits last after the
 
 ## 研究档案
 
+- [七日推演 v0.2 · 逐日结果与回放](simulation/seven-days.md)
 - [研究边界与十个问题](research.md)
 - [三轮模拟与复跑方法](simulation/README.md)
 - [政策时间线与来源档案](sources.md)
@@ -31,6 +32,7 @@ How long did higher driver takings, higher fares and longer waits last after the
 
 - **已核实** 12 月 22 日在线车数高于 20 日，仍比上周同日低 11.6%。有司机报告部分账号恢复，尚无统一召回规模。
 - **未决问题** 目前缺同口径的逐日工时、奖励、同线路实付和等候数据，不能确定全市高峰结束日。
-- **下一步** 同一司机按日追踪，同一路线按同一时段追踪。保留 v0.1 作为反馈试验，不能把轮次换算成天数。人类和 AI 独立判断仍为 Pending。
+- **模拟观察** 这次模拟中，12 月 31 日车均流水最高，1 月 1 日每小时流水最高。跨年夜未接请求数对预设的需求集中度和总量很敏感。
+- **下一步** 优先核实峰时分布、不同工时司机的完单及奖励数据。保留两次模拟，不据此确定现实恢复日期。独立判断仍为 Pending。
 
 外卖配送可作为另一个独立事件。即时零售及其他零工经济场景只在后续评估机制迁移时考虑。
