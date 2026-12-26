@@ -4,7 +4,7 @@
 
 | ID | 事件 / Event | 状态 | 起始月份 |
 | --- | --- | --- | --- |
-| 001 | [上海出租汽车新规与网约车市场再平衡](001-shanghai-ride-hailing/README.md) · Shanghai Ride-Hailing Reform and Market Rebalancing | Modeling | 2026-12 |
+| 001 | [上海出租汽车新规与网约车市场再平衡](001-shanghai-ride-hailing/README.md) · Shanghai Ride-Hailing Reform and Market Rebalancing | Simulation | 2026-12 |
 
 ## 状态
 
@@ -13,6 +13,7 @@
 | Proposed | 已提出问题，尚待界定范围 |
 | Researching | 正在界定问题、核实资料或比较解释 |
 | Modeling | 正在构建或检验模型 |
+| Simulation | 正在观察模拟时间线与检验角色互动 |
 | Forecasted | 已有公开的事前预测 |
 | Observing | 正在跟踪现实变化 |
 | Reviewed | 已完成阶段性复盘 |

@@ -6,6 +6,8 @@
 
 我跟踪正在发生的事件，记下当时认为合理的解释，再回到现实中检验哪些判断站得住脚、哪些地方想错了。柳庄由 [AureoleNode](https://github.com/AureoleNode) 个人主导，AI 辅助研究。
 
+[启动柳庄微型世界](tools/world/README.md) · 给几个人各自的处境与记忆，观察一条消息怎样改变时间线。模型自行决定行动、联系谁或等待。
+
 **当前问题** · [上海网约车市场](events/001-shanghai-ride-hailing/README.md) — 如果准入收紧使可提供服务的车辆减少，新增成本会落到谁身上，又会持续多久？
 
 ## 关于柳庄
@@ -28,13 +30,13 @@
 
 | 编号 | 事件 | 领域 | 状态 | 起始月份 | 链接 |
 | --- | --- | --- | --- | --- | --- |
-| 001 | 上海出租汽车新规与网约车市场再平衡 | 城市交通 · 平台经济 | Modeling | 2026-12 | [事件档案](events/001-shanghai-ride-hailing/README.md) |
+| 001 | 上海出租汽车新规与网约车市场再平衡 | 城市交通 · 平台经济 | Simulation | 2026-12 | [事件档案](events/001-shanghai-ride-hailing/README.md) |
 
 [事件总览](events/README.md)列出各阶段的含义，后续也可从这里查阅历史研究。
 
 ## 当前研究
 
-[上海网约车七日模拟](events/001-shanghai-ride-hailing/simulation/seven-days.md)记录了 12 月 27 日至 1 月 2 日平台、司机和乘客的逐日选择。可以切换跨年需求、回流车辆和奖励条件，对照同一次试跑的结果。[首周现实记录](events/001-shanghai-ride-hailing/week-one.md)单独保存。
+[上海网约车四方实验](events/001-shanghai-ride-hailing/README.md)追踪一位乘客记忆里的地点如何进入共同讨论。[旧版七日回放](events/001-shanghai-ride-hailing/simulation/seven-days.md)保留作对照，改变参数时角色不会重新决策。[首周现实记录](events/001-shanghai-ride-hailing/week-one.md)单独保存。
 
 ## 研究原则
 

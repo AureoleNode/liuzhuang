@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>柳庄 · 时间线</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#223c35;font:15px/1.7 "Microsoft YaHei",sans-serif}
+header{background:#173f35;color:#fff;padding:16px 5%;display:flex;align-items:center;gap:20px}
+strong,h1,h2{font-family:Georgia,"SimSun",serif}strong{font-size:25px;letter-spacing:4px}
+small,label,summary{font-size:13px}header small{color:#ccdbd3;margin-left:auto}
+main{max-width:1170px;margin:auto;display:grid;grid-template-columns:310px 1fr;gap:5%;padding:28px 4%}
+h1{font-size:26px;line-height:1.5;margin:6px 0}h2{font-size:19px;margin:0 0 10px}
+button,textarea,input,select{font:inherit;color:inherit;border:1px solid #cbd5cc;border-radius:7px;background:#fff;padding:7px 11px}
+textarea,input{width:100%;resize:vertical;font-size:14px;display:block;margin:5px 0 10px}button,summary,select{cursor:pointer}
+button:hover{border-color:#256e53}button:disabled{opacity:.55;cursor:wait}
+.primary{color:white;background:#17604d;border-color:#17604d;font-weight:bold}
+details{padding:10px 0;border-bottom:1px solid #d6ddd3}summary{font-size:15px;font-weight:bold}
+p{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}small,label,.muted{color:#576e65}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+#feed{border-left:1px solid #bccdc2;padding-left:20px;margin-left:6px}
+article{background:white;border:1px solid #e5e7e0;margin:10px 0;padding:14px 18px;border-radius:10px}
+em{font-size:12px;color:#816225;background:#faf1d9;font-style:normal;padding:3px 8px;border-radius:5px;margin-left:10px}
+.public{background:#e7f3ec;color:#23624f}
+h3{position:relative;font-size:16px;margin:25px 0 8px}
+h3:before{content:'';position:absolute;left:-26px;top:9px;background:#c68e43;width:11px;height:11px;border-radius:50%}
+#notice{color:#843d1b}#controls{padding:16px;border:1px solid #d8ded2;background:#eef1e9;border-radius:12px}
+@media(max-width:760px){main{display:flex;flex-direction:column;gap:24px}header{gap:8px}header small{font-size:11px}article{padding:10px}}
+</style>
+<header><strong>柳庄</strong>微型世界<small id="state">正在连接本机…</small></header>
+<main><aside><h2>初始世界</h2><div id="setup"></div>
+<div class="row"><button id="add">＋ 角色</button><button id="save">保存设置</button><button id="reset">重开实验</button></div>
+<small>首轮后锁定背景和角色。重开保留设定，清空时间线。当前实验自动保存在本机。</small>
+</aside><section>
+<small>SIMULATION　/　模拟观察</small><h1 id="title"></h1>
+<div class="row"><select id="view" aria-label="观察视角"></select><button id="export">导出完整记录</button><small id="usage"></small></div>
+<div id="controls">
+<label>下一轮的公开事件（可留空）<textarea id="event" rows="2" maxlength="500" placeholder="留空，让各方根据已有信息自行行动"></textarea></label>
+<button class="primary" id="step">推进一轮 →</button> <small id="cost"></small>
+<p id="notice" role="status"></p></div>
+<p><small>同轮互不可见，下轮才收到消息。以下是角色陈述，可能失实。最新一轮在上方。</small></p>
+<div id="feed"></div></section></main>
+<script>
+const $=id=>document.getElementById(id)
+let world,token,ready
+function el(parent,tag,text,cls=''){
+ const item=document.createElement(tag);item.textContent=text;item.className=cls;parent.append(item);return item
+}
+function field(parent,label,obj,k,n,rows=0){
+ let box=el(el(parent,'label',label),rows?'textarea':'input','')
+ box.value=obj[k];box.maxLength=n;if(rows)box.rows=rows
+ box.oninput=()=>{obj[k]=box.value;refresh()}
+}
+function refresh(){
+ $('title').textContent=world.background.split('\n')[0]||'未命名世界'
+ $('cost').textContent='前往 DeepSeek · '+world.actors.length+' 次请求 · 按量付费'
+ const sum=k=>world.days.reduce((s,d)=>s+d[k],0)
+ $('usage').textContent=world.days.length+' 轮 · 输入 '+sum('inputs')+' / 输出 '+sum('outputs')+' tokens'
+}
+function draw(){
+ const locked=world.days.length>0, root=$('setup')
+ root.replaceChildren()
+ if(locked)el(root,'p',world.background,'muted')
+ else field(root,'背景与时间单位',world,'background',1800,6)
+ el(root,'h3','参与者  /  '+world.actors.length)
+ const old=$('view').value
+ $('view').replaceChildren(new Option('观察者 · 全部',''),new Option('只看公开','公开'))
+ world.actors.forEach((a,i)=>{
+  const d=el(root,'details','');el(d,'summary',a.name||'新角色')
+  $('view').add(new Option(a.name,a.name))
+  if(locked){el(d,'small','私人背景与记忆');el(d,'p',a.memory)}
+  else{
+   field(d,'角色名',a,'name',18);field(d,'自身处境、利益、私人记忆',a,'memory',800,5)
+   if(world.actors.length>2)el(d,'button','移除').onclick=()=>{world.actors.splice(i,1);draw()}
+   d.open=!a.name
+  }
+ })
+ $('view').value=old
+ $('add').hidden=locked||world.actors.length>=6
+ $('save').hidden=locked
+ $('reset').hidden=!locked
+ $('event').value=world.event
+ refresh();feed()
+}
+function feed(){
+ const f=$('feed'),v=$('view').value;f.replaceChildren()
+ if(!world.days.length)el(f,'p','还没有行动。可以先展开左侧角色，编辑他们各自掌握的信息。')
+ world.days.slice().reverse().forEach((day,i)=>{
+  el(f,'h3','第 '+(world.days.length-i)+' 轮')
+  if(day.event)el(f,'p','外部事件 · '+day.event)
+  for(const m of day.moves){
+   if(v && m.to!=='公开' && m.name!==v && m.to!==v)continue
+   const card=el(f,'article','');el(card,'b',m.name)
+   el(card,'em',m.to==='公开'||m.to==='仅自己'?m.to:'私信 → '+m.to,m.to==='公开'?'public':'')
+   el(card,'p',m.text)
+  }
+ })
+}
+async function send(action){
+ if(action==='step'&&!ready){$('notice').textContent='未配置密钥，请查看启动说明。';return}
+ if(action==='step'&&!confirm('将向 DeepSeek 发送背景、角色各自的私人设定与可见历史，每人请求一次。首两轮短示例预计每轮约 ¥0.01，长文本费用更高。确认付费推进一轮？'))return
+ if(action==='reset'&&!confirm('清空当前时间线？需要保留请先导出。'))return
+ document.querySelector('main').inert=true
+ $('notice').textContent=action==='step'?'各方正在独立行动，请勿刷新…':'正在保存…'
+ try{
+  const res=await fetch('/'+action,{method:'POST',headers:{'X-World':token,'Content-Type':'application/json'},
+   body:JSON.stringify({...world,days:undefined,event:$('event').value,revision:world.revision||''})})
+  const data=await res.json()
+  if(!res.ok)throw Error(data)
+  world=data;draw();$('notice').textContent='已保存到本机'
+ }catch(e){$('notice').textContent=e.message}
+ finally{document.querySelector('main').inert=false}
+}
+$('add').onclick=()=>{world.actors.push({name:'',memory:''});draw()}
+$('view').onchange=feed
+$('event').oninput=()=>world.event=$('event').value
+for(let k of ['save','reset','step'])$(k).onclick=()=>send(k)
+$('export').onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(world,null,2)],{type:'application/json'}))
+ a.download='liuzhuang-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+fetch('/world').then(r=>r.json()).then(data=>{
+ ({world,token,ready}=data);$('state').textContent='DeepSeek Flash · '+(ready?'已配置':'未配置');draw()
+}).catch(()=>$('state').textContent='读取失败，请检查本机服务')
+</script></html>

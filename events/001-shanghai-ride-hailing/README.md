@@ -7,7 +7,7 @@ How long did higher driver takings, higher fares and longer waits last after the
 | 项目 | 记录 |
 | --- | --- |
 | Event ID | 001 |
-| 状态 | Modeling · 七日试跑完成 |
+| 状态 | Simulation · 四方两轮短测完成 |
 | 研究起点 | 2026-12，指建档月份 |
 | 领域 | 城市交通 · 平台经济 |
 | 信息截止时间 | 2026-12-26 15:26（北京时间，首周资料补录，原实验截止点不变） |
@@ -20,7 +20,17 @@ How long did higher driver takings, higher fares and longer waits last after the
 
 **[先读首周记录与证据边界](week-one.md)**
 
-## 研究档案
+## 四方时间线 · 2026-12-26
+
+[启动微型世界](../../tools/world/README.md) · [起始设定](../../tools/world/shanghai.json)
+
+**Assumption** 选取一个虚构片区。交通管理人员、平台运营、租车司机和通勤乘客各自拥有一段私人经历。只在乘客的初始记忆里提到地铁站北口。每轮代表一次晚高峰，未注入外部事件。旧版限定票价、工时等选择，无法观察角色会自行提出什么问题，因此改用开放行动。
+
+**Simulation** DeepSeek Flash 关闭思考，两轮共八次请求，未固定随机种子。第一轮乘客公开提到北口。第二轮其余三方都回应了这个地点。八次行动全是公开发言，本次没有观察到自发私信。平台声称在线车辆略减，初始设定没有提供该数据。角色发言可能失实，无法据此确认车辆变化或调度效果。
+
+**English summary** A passenger mentioned a station exit in round one. All three other roles referred to it in round two. The model also introduced unsupported claims about vehicle supply. This single run tests information flow only.
+
+## 历史实验与研究档案
 
 - [七日推演 v0.2 · 逐日结果与回放](simulation/seven-days.md)
 - [研究边界与十个问题](research.md)
@@ -32,7 +42,7 @@ How long did higher driver takings, higher fares and longer waits last after the
 
 - **已核实** 12 月 22 日在线车数高于 20 日，仍比上周同日低 11.6%。有司机报告部分账号恢复，尚无统一召回规模。
 - **未决问题** 目前缺同口径的逐日工时、奖励、同线路实付和等候数据，不能确定全市高峰结束日。
-- **模拟观察** 这次模拟中，12 月 31 日车均流水最高，1 月 1 日每小时流水最高。跨年夜未接请求数对预设的需求集中度和总量很敏感。
-- **下一步** 优先核实峰时分布、不同工时司机的完单及奖励数据。保留两次模拟，不据此确定现实恢复日期。独立判断仍为 Pending。
+- **旧版模拟观察** 这次模拟中，12 月 31 日车均流水最高，1 月 1 日每小时流水最高。跨年夜未接请求数对预设的需求集中度和总量很敏感。
+- **下一步** 模拟先检查未经核实的信息如何被其他人采信。现实研究继续核实峰时分布、工时、完单及奖励数据。独立判断仍为 Pending。
 
 外卖配送可作为另一个独立事件。即时零售及其他零工经济场景只在后续评估机制迁移时考虑。
