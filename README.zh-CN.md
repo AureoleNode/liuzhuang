@@ -28,13 +28,13 @@
 
 | 编号 | 事件 | 领域 | 状态 | 起始月份 | 链接 |
 | --- | --- | --- | --- | --- | --- |
-| 001 | 上海出租汽车新规与网约车市场再平衡 | 城市交通 · 平台经济 | Modeling | 2026-12 | [事件档案](events/001-shanghai-ride-hailing/README.md) |
+| 001 | 上海出租汽车新规与网约车市场再平衡 | 城市交通 · 平台经济 | Researching | 2026-12 | [事件档案](events/001-shanghai-ride-hailing/README.md) |
 
 [事件总览](events/README.md)列出各阶段的含义，后续也可从这里查阅历史研究。
 
 ## 当前研究
 
-[三轮小实验](events/001-shanghai-ride-hailing/simulation/README.md)让平台、司机和乘客根据上一轮的结果调整选择。三个 LLM 智能体分别决策，Python 脚本可重放结算过程。本次只测试简化市场中的反馈，未对上海市场作出预测。
+[上海新规首周记录](events/001-shanghai-ride-hailing/week-one.md)追踪三个问题。司机流水上升、乘客打车贵和等车久各持续了多久？三者是否同步缓解？哪些司机恢复了接单？[首版模拟](events/001-shanghai-ride-hailing/simulation/README.md)未记录日期和工时，无法衡量持续时间。
 
 ## 研究原则
 

@@ -28,13 +28,13 @@ Start with primary sources and a dated account of what is known. Look for compet
 
 | ID | Event | Domain | Status | Started | Link |
 | --- | --- | --- | --- | --- | --- |
-| 001 | Shanghai Ride-Hailing Reform and Market Rebalancing | Urban transport · Platform economics | Modeling | 2026-12 | [Case file](events/001-shanghai-ride-hailing/README.md) |
+| 001 | Shanghai Ride-Hailing Reform and Market Rebalancing | Urban transport · Platform economics | Researching | 2026-12 | [Case file](events/001-shanghai-ride-hailing/README.md) |
 
 Browse the [event archive](events/README.md) for status definitions and links to past work as it becomes available.
 
 ## Current Research
 
-[A three-round pilot](events/001-shanghai-ride-hailing/simulation/README.md) lets a platform, drivers and passengers react to one another. Three LLM agents made the choices. A short Python script replays the transactions. The pilot tests feedback in a simplified market. It makes no forecast for Shanghai.
+[The first week in Shanghai](events/001-shanghai-ride-hailing/week-one.md) follows three questions. How long did higher driver takings, expensive rides and long waits persist? Did they ease at the same time? Which drivers returned? The [initial simulation](events/001-shanghai-ride-hailing/simulation/README.md) had no calendar or working hours, so it cannot measure duration.
 
 ## Principles
 

@@ -2,23 +2,23 @@
 
 **Shanghai Ride-Hailing Reform and Market Rebalancing**
 
-If tighter entry requirements reduce the supply of rides in Shanghai, who absorbs the added costs? This case will examine how drivers, platforms, passengers, taxi operators and regulators might respond. A three-round pilot tests how a platform, drivers and riders respond to feedback. Its simulated transactions do not establish a real-world policy effect.
+How long did higher driver takings, higher fares and longer waits last after the Shanghai rules took effect on 20 December 2026? This case separates daily receipts from hourly earnings and reports of account reactivation from citywide vehicle counts.
 
 | 项目 | 记录 |
 | --- | --- |
 | Event ID | 001 |
-| 状态 | Modeling · 三轮试跑完成 |
+| 状态 | Researching · 追踪新规首周 |
 | 研究起点 | 2026-12，指建档月份 |
 | 领域 | 城市交通 · 平台经济 |
-| 信息截止时间 | 2026-12-26 15:16（北京时间，限本轮已读材料） |
+| 信息截止时间 | 2026-12-26 15:26（北京时间，首周资料补录，原实验截止点不变） |
 | 人类独立判断 | Pending |
 | AI 独立判断 | Pending |
 
 ## 核心问题
 
-如果上海提高行业准入门槛，并使部分运力退出，新增成本最终由谁承担？市场会通过哪些调整重新达到平衡？
+12 月 20 日前后，司机高流水、乘客打车贵、排队久分别维持了多久？运力回升时，三者是否同时回落？长期再看新增成本由谁承担。
 
-“准入收紧”“运力退出”和“成本上升”都是待核实的前提。先确认规则和执行情况，再检查实际可用运力是否变化。若前提不成立，保留核查结果并调整问题。
+**[先读首周记录与证据边界](week-one.md)**
 
 ## 研究档案
 
@@ -29,8 +29,8 @@ If tighter entry requirements reduce the supply of rides in Shanghai, who absorb
 
 ## 交接
 
-- **模拟记录** 三轮各成交 90 单，只有第二轮出现未成交请求。现实影响尚未判定。
-- **未决问题** 司机决策是否区分了叫车量和成交量？条例定稿中的其他过渡条款仍需核实。
-- **下一步** 可从第二轮末分叉，仅改变司机看到的需求信息。人类和 AI 的独立预测均未开展。
+- **已核实** 12 月 22 日在线车数高于 20 日，仍比上周同日低 11.6%。有司机报告部分账号恢复，尚无统一召回规模。
+- **未决问题** 目前缺同口径的逐日工时、奖励、同线路实付和等候数据，不能确定全市高峰结束日。
+- **下一步** 同一司机按日追踪，同一路线按同一时段追踪。保留 v0.1 作为反馈试验，不能把轮次换算成天数。人类和 AI 独立判断仍为 Pending。
 
 外卖配送可作为另一个独立事件。即时零售及其他零工经济场景只在后续评估机制迁移时考虑。
