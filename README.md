@@ -6,7 +6,7 @@ English · [简体中文](README.zh-CN.md)
 
 I follow events as they unfold, record what seemed plausible at the time, and return to the evidence to see where my reasoning held up or went wrong. LiuZhuang (柳庄) is an independent research project led by [AureoleNode](https://github.com/AureoleNode), with AI assistance.
 
-[Run a small world locally](tools/world/README.md) · Give each participant a private history and watch which concerns travel between them. The model chooses what to say or do, including waiting.
+[Run a small world locally](tools/world/README.md) · Give each participant a private history and choose who learns about an event first and watch what they share. The model chooses what to say or do, including waiting.
 
 **Current question** · [Shanghai ride-hailing](events/001-shanghai-ride-hailing/README.md) — If tighter entry rules reduce the number of cars available, who bears the extra cost, and for how long?
 

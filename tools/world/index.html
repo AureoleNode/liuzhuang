@@ -22,6 +22,9 @@ em{font-size:12px;color:#816225;background:#faf1d9;font-style:normal;padding:3px
 h3{position:relative;font-size:16px;margin:25px 0 8px}
 h3:before{content:'';position:absolute;left:-26px;top:9px;background:#c68e43;width:11px;height:11px;border-radius:50%}
 #notice{color:#843d1b}#controls{padding:16px;border:1px solid #d8ded2;background:#eef1e9;border-radius:12px}
+#audience input{width:auto;margin:0;accent-color:#17604d}
+#audience label{display:flex;gap:6px;align-items:center;cursor:pointer;padding:5px 9px;border:1px solid #cbd5cc;border-radius:7px;background:white}
+#audience label:has(:checked){background:#d6ebdf;border-color:#418569;color:#173f35}
 @media(max-width:760px){main{display:flex;flex-direction:column;gap:24px}header{gap:8px}header small{font-size:11px}article{padding:10px}}
 </style>
 <header><strong>柳庄</strong>微型世界<small id="state">正在连接本机…</small></header>
@@ -32,7 +35,9 @@ h3:before{content:'';position:absolute;left:-26px;top:9px;background:#c68e43;wid
 <small>SIMULATION　/　模拟观察</small><h1 id="title"></h1>
 <div class="row"><select id="view" aria-label="观察视角"></select><button id="export">导出完整记录</button><small id="usage"></small></div>
 <div id="controls">
-<label>下一轮的公开事件（可留空）<textarea id="event" rows="2" maxlength="500" placeholder="留空，让各方根据已有信息自行行动"></textarea></label>
+<label>下一轮事件（可留空）<textarea id="event" rows="2" maxlength="500" placeholder="例如：你决定下周起取消晚高峰奖励，尚未对外通知。"></textarea></label>
+<b>谁先知道？</b> <small>填写事件时必选。其他人只能通过后续交流得知。</small>
+<div id="audience" class="row"></div>
 <button class="primary" id="step">推进一轮 →</button> <small id="cost"></small>
 <p id="notice" role="status"></p></div>
 <p><small>同轮互不可见，下轮才收到消息。以下是角色陈述，可能失实。最新一轮在上方。</small></p>
@@ -46,7 +51,23 @@ function el(parent,tag,text,cls=''){
 function field(parent,label,obj,k,n,rows=0){
  let box=el(el(parent,'label',label),rows?'textarea':'input','')
  box.value=obj[k];box.maxLength=n;if(rows)box.rows=rows
- box.oninput=()=>{obj[k]=box.value;refresh()}
+ box.oninput=()=>{obj[k]=box.value;if(k==='name'){world.audience=[];audience()}refresh()}
+}
+function audience(){
+ const root=$('audience');root.replaceChildren()
+ const names=world.actors.map(a=>a.name.trim())
+ world.audience=(world.audience||[]).filter(n=>names.includes(n))
+ for(const n of [null,...names]){
+  const label=el(root,'label',''),box=el(label,'input','')
+  box.type='checkbox';label.append(n===null?'全体公开':n||'未命名')
+  box.disabled=names.includes('')||new Set(names).size!==names.length
+  box.checked=n===null?names.every(x=>world.audience.includes(x)):world.audience.includes(n)
+  box.onchange=()=>{
+   if(n===null)world.audience=box.checked?names:[]
+   else world.audience=box.checked?[...world.audience,n]:world.audience.filter(x=>x!==n)
+   audience()
+  }
+ }
 }
 function refresh(){
  $('title').textContent=world.background.split('\n')[0]||'未命名世界'
@@ -77,14 +98,18 @@ function draw(){
  $('save').hidden=locked
  $('reset').hidden=!locked
  $('event').value=world.event
- refresh();feed()
+ audience();refresh();feed()
 }
 function feed(){
  const f=$('feed'),v=$('view').value;f.replaceChildren()
  if(!world.days.length)el(f,'p','还没有行动。可以先展开左侧角色，编辑他们各自掌握的信息。')
  world.days.slice().reverse().forEach((day,i)=>{
   el(f,'h3','第 '+(world.days.length-i)+' 轮')
-  if(day.event)el(f,'p','外部事件 · '+day.event)
+  const all=!day.audience||day.audience.length===world.actors.length
+  if(day.event&&(!v||all||day.audience.includes(v))){
+   const who=all?'全体公开':v?'你收到的事件':'仅告知 '+day.audience.join('、')
+   el(f,'p',who+' · '+day.event)
+  }
   for(const m of day.moves){
    if(v && m.to!=='公开' && m.name!==v && m.to!==v)continue
    const card=el(f,'article','');el(card,'b',m.name)
@@ -94,14 +119,18 @@ function feed(){
  })
 }
 async function send(action){
+ if(action!=='reset'&&world.event.trim()&&!world.audience.length){
+  $('notice').textContent='请先勾选知情者，或清空事件。';return
+ }
  if(action==='step'&&!ready){$('notice').textContent='未配置密钥，请查看启动说明。';return}
- if(action==='step'&&!confirm('将向 DeepSeek 发送背景、角色各自的私人设定与可见历史，每人请求一次。首两轮短示例预计每轮约 ¥0.01，长文本费用更高。确认付费推进一轮？'))return
+ const scope=world.event.trim()?'本轮事件仅发给：'+world.audience.join('、')+'。':'本轮无新事件。'
+ if(action==='step'&&!confirm(scope+'将向 DeepSeek 发送背景、角色各自的私人设定与可见历史，每人请求一次。首两轮短示例预计每轮约 ¥0.01，长文本费用更高。确认付费推进一轮？'))return
  if(action==='reset'&&!confirm('清空当前时间线？需要保留请先导出。'))return
  document.querySelector('main').inert=true
  $('notice').textContent=action==='step'?'各方正在独立行动，请勿刷新…':'正在保存…'
  try{
   const res=await fetch('/'+action,{method:'POST',headers:{'X-World':token,'Content-Type':'application/json'},
-   body:JSON.stringify({...world,days:undefined,event:$('event').value,revision:world.revision||''})})
+   body:JSON.stringify({...world,days:undefined,event:$('event').value.trim(),revision:world.revision||''})})
   const data=await res.json()
   if(!res.ok)throw Error(data)
   world=data;draw();$('notice').textContent='已保存到本机'
