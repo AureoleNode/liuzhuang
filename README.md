@@ -28,13 +28,13 @@ Start with primary sources and a dated account of what is known. Look for compet
 
 | ID | Event | Domain | Status | Started | Link |
 | --- | --- | --- | --- | --- | --- |
-| 001 | Shanghai Ride-Hailing Reform and Market Rebalancing | Urban transport · Platform economics | Researching | 2026-12 | [Case file](events/001-shanghai-ride-hailing/README.md) |
+| 001 | Shanghai Ride-Hailing Reform and Market Rebalancing | Urban transport · Platform economics | Modeling | 2026-12 | [Case file](events/001-shanghai-ride-hailing/README.md) |
 
 Browse the [event archive](events/README.md) for status definitions and links to past work as it becomes available.
 
 ## Current Research
 
-The first step in Shanghai is to verify what the rules cover, when they take effect and whether available capacity changes. A rise in fares alone would leave several explanations open. Comparing passenger payments, driver earnings after costs and waiting times could help distinguish them. The case is at the question-framing stage. No findings or forecasts have been published.
+[A three-round pilot](events/001-shanghai-ride-hailing/simulation/README.md) lets a platform, drivers and passengers react to one another. Three LLM agents made the choices. A short Python script replays the transactions. The pilot tests feedback in a simplified market. It makes no forecast for Shanghai.
 
 ## Principles
 

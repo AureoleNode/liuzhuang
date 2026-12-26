@@ -4,7 +4,7 @@
 
 | ID | 事件 / Event | 状态 | 起始月份 |
 | --- | --- | --- | --- |
-| 001 | [上海出租汽车新规与网约车市场再平衡](001-shanghai-ride-hailing/README.md) · Shanghai Ride-Hailing Reform and Market Rebalancing | Researching | 2026-12 |
+| 001 | [上海出租汽车新规与网约车市场再平衡](001-shanghai-ride-hailing/README.md) · Shanghai Ride-Hailing Reform and Market Rebalancing | Modeling | 2026-12 |
 
 ## 状态
 

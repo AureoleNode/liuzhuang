@@ -2,15 +2,15 @@
 
 **Shanghai Ride-Hailing Reform and Market Rebalancing**
 
-If tighter entry requirements reduce the supply of rides in Shanghai, who absorbs the added costs? This case will examine how drivers, platforms, passengers, taxi operators and regulators might respond. The scope and timing of the rules, their effect on capacity and any changes in earnings remain to be verified.
+If tighter entry requirements reduce the supply of rides in Shanghai, who absorbs the added costs? This case will examine how drivers, platforms, passengers, taxi operators and regulators might respond. A three-round pilot tests how a platform, drivers and riders respond to feedback. Its simulated transactions do not establish a real-world policy effect.
 
 | 项目 | 记录 |
 | --- | --- |
 | Event ID | 001 |
-| 状态 | Researching · 界定问题 |
+| 状态 | Modeling · 三轮试跑完成 |
 | 研究起点 | 2026-12，指建档月份 |
 | 领域 | 城市交通 · 平台经济 |
-| 信息截止时间 | Pending，尚未冻结资料 |
+| 信息截止时间 | 2026-12-26 15:16（北京时间，限本轮已读材料） |
 | 人类独立判断 | Pending |
 | AI 独立判断 | Pending |
 
@@ -23,13 +23,14 @@ If tighter entry requirements reduce the supply of rides in Shanghai, who absorb
 ## 研究档案
 
 - [研究边界与十个问题](research.md)
-- [来源核查计划](sources.md)
+- [三轮模拟与复跑方法](simulation/README.md)
+- [政策时间线与来源档案](sources.md)
 - [如何区分竞争性解释](hypotheses.md)
 
 ## 交接
 
-- **关键发现** 尚无。未发布预测，未开展模拟。
-- **未决问题** 适用哪些车辆和人员？实际执行的时间与范围能否确定？是否有可比的运力指标？
-- **下一步** 查找主管部门正式文本，先登记原文、适用范围、生效日和过渡安排，再决定比较窗口。形成同一份资料快照后，分别记录人和 AI 的独立判断。
+- **模拟记录** 三轮各成交 90 单，只有第二轮出现未成交请求。现实影响尚未判定。
+- **未决问题** 司机决策是否区分了叫车量和成交量？条例定稿中的其他过渡条款仍需核实。
+- **下一步** 可从第二轮末分叉，仅改变司机看到的需求信息。人类和 AI 的独立预测均未开展。
 
 外卖配送可作为另一个独立事件。即时零售及其他零工经济场景只在后续评估机制迁移时考虑。
